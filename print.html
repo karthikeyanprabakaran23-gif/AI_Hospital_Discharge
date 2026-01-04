@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Discharge Summary - James Anderson</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .header {
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .logo p {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin: 5px 0 0;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .meta-item label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #0f172a;
+        }
+
+        .med-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .med-table th {
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .med-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 10px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 12px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .signature-box {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 50px;
+        }
+
+        .sig-line {
+            width: 200px;
+            border-top: 1px solid #0f172a;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="window.print()"
+        style="position: fixed; top: 20px; right: 20px; padding: 10px 20px; background: #0f172a; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">🖨️
+        Print Report</button>
+
+    <div class="header">
+        <div class="logo">
+            <h1>NexCare Hospital</h1>
+            <p>Discharge Summary Report</p>
+        </div>
+        <div style="text-align: right;">
+            <p style="font-size: 14px; font-weight: 600;">CONFIDENTIAL</p>
+            <p style="font-size: 12px;">Ref: DIS-2026-8924</p>
+        </div>
+    </div>
+
+    <div class="meta-grid">
+        <div class="meta-item">
+            <label>Patient Name</label>
+            <div style="font-weight: 600; font-size: 16px;">James Anderson</div>
+        </div>
+        <div class="meta-item">
+            <label>Medical Record Number</label>
+            <div>MRN-8924-XX</div>
+        </div>
+        <div class="meta-item">
+            <label>Admission Date</label>
+            <div>Dec 28, 2025</div>
+        </div>
+        <div class="meta-item">
+            <label>Discharge Date</label>
+            <div>Jan 03, 2026</div>
+        </div>
+        <div class="meta-item">
+            <label>Attending Physician</label>
+            <div>Dr. Sarah Smith (Orthopedics)</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Diagnosis & Procedures</div>
+        <p><strong>Admitting Diagnosis:</strong> Primary Osteoarthritis, Left Knee.</p>
+        <p><strong>Procedure Performed:</strong> Left Total Knee Arthroplasty (Dec 29, 2025).</p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Hospital Course Summary</div>
+        <p>Mr. Anderson underwent a successful elective left TKA. Post-operative course was uncomplicated. He
+            participated in physical therapy starting POD#1, achieving 90 degrees flexion and full extension. Pain was
+            well-controlled with a multimodal regimen. Surgical site is clean, dry, and intact with staples in place.
+            Hemoglobin stable at discharge.</p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Discharge Medications</div>
+        <table class="med-table">
+            <thead>
+                <tr>
+                    <th>Medication</th>
+                    <th>Dosage</th>
+                    <th>Frequency</th>
+                    <th>Indication</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Rivaroxaban (Xarelto)</strong></td>
+                    <td>10 mg</td>
+                    <td>Daily for 14 days</td>
+                    <td>DVT Prevention</td>
+                </tr>
+                <tr>
+                    <td><strong>Oxycodone</strong></td>
+                    <td>5 mg</td>
+                    <td>Every 4-6 hrs PRN</td>
+                    <td>Severe Pain</td>
+                </tr>
+                <tr>
+                    <td><strong>Acetaminophen</strong></td>
+                    <td>1000 mg</td>
+                    <td>Every 8 hrs</td>
+                    <td>Pain Control</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Follow-up Plan</div>
+        <ul>
+            <li><strong>Physical Therapy:</strong> Home health PT to visit 3x/week for 2 weeks.</li>
+            <li><strong>Orthopedics Clinic:</strong> Dr. Smith on Jan 17, 2026 at 10:00 AM (Staple removal).</li>
+        </ul>
+    </div>
+
+
+
+    <div class="signature-box">
+        <div class="sig-line">Dr. Sarah Smith, MD<br><span style="font-weight:400; font-size:10px;">Attending
+                Physician</span></div>
+        <div class="sig-line">Date / Time</div>
+    </div>
+
+    <div class="footer">
+        <div>Generated by NexCare AI System v3.1</div>
+        <div>Page 1 of 1</div>
+    </div>
+
+    <script>
+        // Check for scanned data
+        const saved = localStorage.getItem('nexcare_workflow_v1');
+        if (saved) {
+            const state = JSON.parse(saved);
+            if (state.scannedRx) {
+                document.getElementById('scanSection').style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+
+</html>

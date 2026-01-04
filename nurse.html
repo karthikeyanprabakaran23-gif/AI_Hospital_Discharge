@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurse Station | NexCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="nurse-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand-header" style="margin-bottom: 2rem;">
+                <div class="nav-brand">
+                    <div class="nav-icon text-sm">N</div>
+                    <span>NexCare</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Current Unit</div>
+                <select class="ward-select" onchange="switchWard(this.value)">
+                    <option value="ward4b" selected>Ward 4B (Ortho)</option>
+                    <option value="ward3a">Ward 3A (Gen Med)</option>
+                    <option value="icu">ICU - North</option>
+                </select>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Navigation</div>
+                <div class="nav-item active">
+                    <span>🛏️</span> Bed Overview
+                </div>
+                <div class="nav-item">
+                    <span>📋</span> Handover List
+                </div>
+                <div class="nav-item">
+                    <span>🔔</span> Requests <span class="badge orange"
+                        style="margin-left:auto; padding:0.2rem 0.5rem;">2</span>
+                </div>
+            </div>
+
+            <div style="margin-top: auto;">
+                <div class="nav-item" style="background: #f8fafc; cursor: default;">
+                    <div
+                        style="width: 32px; height: 32px; background: #e2e8f0; border-radius: 8px; display:flex; align-items:center; justify-content:center;">
+                        NJ</div>
+                    <div>
+                        <div style="font-size:0.85rem; font-weight:700; color:var(--text-main);">Nurse Jessica</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Shift ends 19:00</div>
+                    </div>
+                </div>
+                <button class="link" onclick="window.location.href='index.html'"
+                    style="margin-top:1rem; width:100%; text-align:left; padding-left:1rem;">Log Out</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header
+                style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem;">
+                <div>
+                    <h1 class="page-title" id="wardTitle">Ward 4B • Orthopedics</h1>
+                    <p class="page-subtitle">Capacity: 12/14 Beds • 3 Discharges Pending</p>
+                </div>
+                <button class="btn-primary" style="width: auto; padding: 0.75rem 1.5rem; margin:0;"
+                    onclick="window.location.reload()">Refresh Data</button>
+            </header>
+
+            <!-- BED GRID -->
+            <div class="bed-grid animate-enter">
+
+                <!-- Bed 402 (Active Demo) -->
+                <div class="bed-card" id="card_402" onclick="selectPatient('402')">
+                    <div class="bed-header">
+                        <span class="bed-number">Room 402</span>
+                        <span class="status-badge" id="badge_402">Admitted</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: center; mb-4">
+                        <img src="https://ui-avatars.com/api/?name=James+Anderson&background=0891b2&color=fff&size=64"
+                            style="width: 48px; height: 48px; border-radius: 12px;">
+                        <div>
+                            <h3 style="margin:0; font-size: 1.1rem;">James Anderson</h3>
+                            <p style="margin:0; font-size: 0.8rem; color: var(--text-muted);">TKA Left Knee</p>
+                        </div>
+                    </div>
+
+                    <div class="step-dots" id="progress_402">
+                        <div class="step-dot" id="dot_ai"></div>
+                        <div class="step-dot" id="dot_bill"></div>
+                        <div class="step-dot" id="dot_pharma"></div>
+                        <div class="step-dot" id="dot_edu"></div>
+                    </div>
+
+                    <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);" id="statusText_402">
+                        Waiting for Physician...</div>
+                </div>
+
+                <!-- Dummy Bed 403 -->
+                <div class="bed-card" onclick="selectPatient('403')">
+                    <div class="bed-header">
+                        <span class="bed-number">Room 403</span>
+                        <span class="status-badge" style="background:#f1f5f9; color:#64748b;">Stable</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: center; mb-4">
+                        <img src="https://ui-avatars.com/api/?name=Linda+M&background=cbd5e1&color=fff&size=64"
+                            style="width: 48px; height: 48px; border-radius: 12px; filter: grayscale(1);">
+                        <div>
+                            <h3 style="margin:0; font-size: 1.1rem; color: #64748b;">Linda Martinez</h3>
+                            <p style="margin:0; font-size: 0.8rem; color: var(--text-muted);">Observation</p>
+                        </div>
+                    </div>
+                    <div class="step-dots">
+                        <div class="step-dot"></div>
+                        <div class="step-dot"></div>
+                        <div class="step-dot"></div>
+                    </div>
+                </div>
+
+                <!-- Dummy Bed 405 -->
+                <div class="bed-card" onclick="selectPatient('405')">
+                    <div class="bed-header">
+                        <span class="bed-number">Room 405</span>
+                        <span class="status-badge" style="background:#f1f5f9; color:#64748b;">Stable</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: center; mb-4">
+                        <img src="https://ui-avatars.com/api/?name=Robert+F&background=cbd5e1&color=fff&size=64"
+                            style="width: 48px; height: 48px; border-radius: 12px; filter: grayscale(1);">
+                        <div>
+                            <h3 style="margin:0; font-size: 1.1rem; color: #64748b;">Robert Fox</h3>
+                            <p style="margin:0; font-size: 0.8rem; color: var(--text-muted);">Post-Op Hip</p>
+                        </div>
+                    </div>
+                    <div class="step-dots">
+                        <div class="step-dot"></div>
+                        <div class="step-dot"></div>
+                        <div class="step-dot"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- ACTION BAR (Appears on Selection) -->
+        <div class="action-bar" id="actionBar">
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <div>
+                    <div
+                        style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+                        Selected Patient</div>
+                    <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">James Anderson</div>
+                </div>
+                <div class="status-badge" id="barBadge">Admitted</div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <!-- Summary Actions -->
+                <button class="btn-primary"
+                    style="margin:0; width:auto; background:white; color:var(--text-main); border:1px solid #e2e8f0; padding: 0.75rem 1.5rem;"
+                    onclick="window.open('print.html', '_blank')">
+                    🖨️ Print Report
+                </button>
+
+                <button class="btn-primary"
+                    style="margin:0; width:auto; background:white; color:var(--text-main); border:1px solid #e2e8f0; padding: 0.75rem 1.5rem;"
+                    onclick="downloadPDF()">
+                    📥 Download PDF
+                </button>
+
+                <button class="btn-primary" style="margin:0; width:auto; padding: 0.75rem 2rem;" id="btnExit" disabled
+                    onclick="exitPatient()">
+                    Confirm Exit
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast container -->
+    <div id="toastContainer"
+        style="position: fixed; bottom: 6rem; right: 2rem; display: flex; flex-direction: column; gap: 1rem; pointer-events: none; z-index: 200;">
+    </div>
+
+    <script src="js/workflow.js?v=5.0"></script>
+    <script>
+        let selectedId = null;
+
+        function switchWard(val) {
+            document.getElementById('wardTitle').innerText = val === 'icu' ? 'ICU - North Wing' : (val === 'ward3a' ? 'Ward 3A • Gen Med' : 'Ward 4B • Orthopedics');
+            // Mock: Only reset selection
+            if (selectedId) document.getElementById('card_' + selectedId).classList.remove('selected');
+            document.getElementById('actionBar').classList.remove('visible');
+            selectedId = null;
+        }
+
+        function selectPatient(id) {
+            if (id !== '402') {
+                alert("Only James Anderson (402) is active in this demo.");
+                return;
+            }
+
+            // Toggle UI
+            if (selectedId) document.getElementById('card_' + selectedId).classList.remove('selected');
+            selectedId = id;
+            document.getElementById('card_' + id).classList.add('selected');
+            document.getElementById('actionBar').classList.add('visible');
+        }
+
+        function downloadPDF() {
+            // Mock download
+            const btn = event.target;
+            const old = btn.innerHTML;
+            btn.innerHTML = 'Generating...';
+            setTimeout(() => {
+                btn.innerHTML = old;
+                alert("PDF 'Discharge_Summary_JAnderson.pdf' has been downloaded.");
+            }, 1000);
+        }
+
+        function exitPatient() {
+            if (confirm("Confirm patient has physically left the ward?")) {
+                window.workflowApp.completeDischarge();
+                // Visual update handled by workflow.render() usually, but we force UI here too
+                document.getElementById('card_402').style.opacity = '0.5';
+                document.getElementById('badge_402').innerText = 'Discharged';
+                document.getElementById('badge_402').className = 'status-badge';
+                document.getElementById('actionBar').classList.remove('visible');
+            }
+        }
+
+        // Custom Poll for Nurse View to update the Bed Card
+        setInterval(() => {
+            if (window.workflowApp) {
+                const s = window.workflowApp.state;
+                const badge = document.getElementById('badge_402');
+                const barBadge = document.getElementById('barBadge');
+                const prog = document.getElementById('progress_402');
+                const statusTxt = document.getElementById('statusText_402');
+                const btnExit = document.getElementById('btnExit');
+
+                if (s.status === 'SIGNED' || s.status === 'READY') {
+                    badge.className = 'status-badge ' + (s.status === 'SIGNED' ? 'alert' : ''); // Gold if signed
+                    badge.innerText = s.status === 'SIGNED' ? 'Ready for Exit' : 'Processing';
+                    barBadge.innerText = badge.innerText;
+                    barBadge.className = badge.className;
+
+                    // Enable Exit if Signed
+                    if (s.status === 'SIGNED') {
+                        btnExit.disabled = false;
+                        btnExit.style.background = '#10b981'; // Green
+                    }
+
+                    statusTxt.innerText = "Tasks Complete. Physician Authorized.";
+                }
+
+                // Update Dots
+                if (s.tasks.ai.status === 'approved') document.getElementById('dot_ai').classList.add('done');
+                if (s.tasks.billing.status === 'done') document.getElementById('dot_bill').classList.add('done');
+                if (s.tasks.pharmacy.status === 'done') document.getElementById('dot_pharma').classList.add('done');
+                if (s.tasks.education.status === 'done') document.getElementById('dot_edu').classList.add('done');
+            }
+        }, 1000);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexCare | Intelligent Access</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="auth-container animate-enter">
+        <div class="glass-card">
+
+            <!-- Header -->
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <!-- Icon -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <h1 class="brand-title">NexCare</h1>
+                <p class="brand-subtitle" id="authTitle">Secure Workspace Access</p>
+            </div>
+
+            <!-- Role Selector -->
+            <div class="role-selector">
+                <div class="role-option active" onclick="selectRole('doctor', this)">
+                    Using as Doctor
+                </div>
+                <div class="role-option" onclick="selectRole('nurse', this)">
+                    Using as Nurse
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" placeholder="name@hospital.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+
+                <!-- Confirm Password (Hidden) -->
+                <div class="form-group hidden" id="confirmPassGroup">
+                    <label class="form-label">Confirm Encryption Key</label>
+                    <input type="password" class="form-input" placeholder="••••••••">
+                </div>
+
+                <div class="auth-links" id="forgotRow">
+                    <label style="display: flex; gap: 8px; align-items: center; cursor: pointer;">
+                        <input type="checkbox" style="accent-color: var(--primary);">
+                        <span>Remember</span>
+                    </label>
+                    <a href="#" class="link" onclick="alert('Recovery protocol initiated.')">Forgot?</a>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    Authenticate
+                </button>
+            </form>
+
+            <!-- Toggle Mode -->
+            <div style="margin-top: 2rem;">
+                <p class="brand-subtitle" style="font-size: 0.9rem;">
+                    <span id="switchText">New to the network?</span>
+                    <a href="#" class="link" onclick="toggleAuthMode()" id="switchBtn">Initialize Account</a>
+                </p>
+            </div>
+
+            <div class="helper-text">
+                HIPAA Compliant • 256-bit Encryption
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        let selectedRole = 'doctor';
+        let isSignUp = false;
+
+        function selectRole(role, el) {
+            selectedRole = role;
+            // Update UI
+            document.querySelectorAll('.role-option').forEach(r => r.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function toggleAuthMode() {
+            isSignUp = !isSignUp;
+            const confirmGroup = document.getElementById('confirmPassGroup');
+            const forgotRow = document.getElementById('forgotRow');
+            const title = document.getElementById('authTitle');
+            const submitBtn = document.getElementById('submitBtn');
+            const switchText = document.getElementById('switchText');
+            const switchBtn = document.getElementById('switchBtn');
+
+            if (isSignUp) {
+                confirmGroup.classList.remove('hidden');
+                confirmGroup.querySelector('input').required = true;
+                forgotRow.classList.add('hidden');
+                title.textContent = 'Join the Network';
+                submitBtn.textContent = 'Register ID';
+                switchText.textContent = 'Already authorized?';
+                switchBtn.textContent = 'Access Portal';
+            } else {
+                confirmGroup.classList.add('hidden');
+                confirmGroup.querySelector('input').required = false;
+                forgotRow.classList.remove('hidden');
+                title.textContent = 'Secure Workspace Access';
+                submitBtn.textContent = 'Authenticate';
+                switchText.textContent = "New to the network?";
+                switchBtn.textContent = 'Initialize Account';
+            }
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.textContent;
+
+            btn.textContent = 'Verifying...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                if (isSignUp) {
+                    alert('Identity verified. Access level assigned.');
+                }
+
+                // Redirect
+                if (selectedRole === 'doctor') window.location.href = 'doctor.html';
+                else window.location.href = 'nurse.html';
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

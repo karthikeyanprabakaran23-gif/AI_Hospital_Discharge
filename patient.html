@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexCare Patient | Recovery Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .mobile-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d9488 100%);
+            color: white;
+            padding: 2.5rem 1.5rem 3rem;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+        }
+
+        .card-float {
+            background: white;
+            margin: -2rem 1.5rem 1rem;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 16px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .bubble-ai {
+            background: #f1f5f9;
+            color: #334155;
+            border-top-left-radius: 2px;
+        }
+
+        .bubble-user {
+            background: var(--primary);
+            color: white;
+            border-top-right-radius: 2px;
+            align-self: flex-end;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-container flex flex-col">
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="flex justify-between items-start mb-4">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="text-right">
+                    <p class="text-teal-100 text-xs uppercase tracking-wider">Status</p>
+                    <p class="font-bold" id="statusText">Hospitalized</p>
+                </div>
+            </div>
+            <h1 class="text-2xl font-bold mb-1">Hello, James</h1>
+            <p class="text-teal-100 opacity-90 text-sm">Room 402 • Ward 4B</p>
+        </div>
+
+        <!-- Dynamic Content Card -->
+        <div class="card-float" id="dynamicCard">
+            <!-- State 0: Admitted -->
+            <div id="stateAdmitted" class="text-center py-4">
+                <div
+                    class="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                    </svg>
+                </div>
+                <h3 class="font-bold text-slate-800 mb-2">Recovery in Progress</h3>
+                <p class="text-sm text-slate-500">Your care team is monitoring your progress. No discharge actions yet.
+                </p>
+            </div>
+
+            <!-- State 1: Discharge Plan Ready (Education) -->
+            <div id="stateEdu" class="hidden">
+                <h3 class="font-bold text-slate-800 mb-4 border-b pb-2">Discharge Instructions</h3>
+
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div
+                            class="min-w-[40px] h-[40px] bg-red-50 text-red-500 rounded-lg flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-slate-700">Red Flags</h4>
+                            <p class="text-xs text-slate-500">Call 911 if you experience chest pain or shortness of
+                                breath.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <div
+                            class="min-w-[40px] h-[40px] bg-green-50 text-green-600 rounded-lg flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-slate-700">Digital Summary</h4>
+                            <p class="text-xs text-slate-500">Your full discharge summary has been sent to your email.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    class="w-full mt-6 bg-teal-600 text-white rounded-lg py-3 text-sm font-semibold shadow-lg shadow-teal-500/30">
+                    Confirm I Understand
+                </button>
+            </div>
+
+        </div>
+
+        <div class="px-6 pb-6 mt-auto">
+            <p class="text-center text-xs text-slate-400 mb-4">NexCare AI Assistant</p>
+            <div class="flex flex-col gap-2" id="chatContainer">
+                <div class="chat-bubble bubble-ai">Hi James, I'm monitoring your discharge process. I'll alert you when
+                    your meds and instructions are ready.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Simple polling to check state from localStorage
+        setInterval(() => {
+            const saved = localStorage.getItem('nexcare_workflow_v1');
+            if (saved) {
+                const state = JSON.parse(saved);
+
+                // Update Status Text
+                if (state.status === 'ADMITTED') document.getElementById('statusText').textContent = 'Hospitalized';
+                else if (state.status === 'DISCHARGED') document.getElementById('statusText').textContent = 'Discharged Home';
+                else document.getElementById('statusText').textContent = 'Discharge Prep...';
+
+                // Show Education Card if ready
+                if (state.tasks && state.tasks.education.status === 'done') {
+                    document.getElementById('stateAdmitted').classList.add('hidden');
+                    document.getElementById('stateEdu').classList.remove('hidden');
+                } else {
+                    document.getElementById('stateEdu').classList.add('hidden');
+                    document.getElementById('stateAdmitted').classList.remove('hidden');
+                }
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physician Portal | NexCare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Glass Navbar -->
+    <nav class="glass-nav">
+        <div class="nav-brand">
+            <div class="nav-icon">N</div>
+            <span>NexCare</span>
+        </div>
+        <div class="nav-user">
+            <span class="text-sm font-bold text-slate-600">Dr. Sarah Smith</span>
+            <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; width: auto; margin:0;"
+                onclick="window.location.href='index.html'">
+                Log Out
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-container animate-enter">
+
+        <!-- Page Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1 class="page-title">My Rounds</h1>
+                <p class="page-subtitle">Ward 4B • Orthopedics</p>
+            </div>
+            <button class="link" onclick="window.workflowApp.resetDemo()" style="font-size: 0.9rem;">
+                Reset Demo
+            </button>
+        </div>
+
+        <!-- Active Patient Panel -->
+        <div class="glass-panel" style="border-top: 4px solid var(--primary);">
+
+            <div class="panel-header">
+                <div class="patient-info">
+                    <img src="https://ui-avatars.com/api/?name=James+Anderson&background=0891b2&color=fff&size=128"
+                        class="patient-avatar" alt="Patient">
+                    <div>
+                        <h2 style="margin:0; font-size: 1.5rem; color: var(--text-main);">James Anderson</h2>
+                        <p style="margin: 0.25rem 0 0.5rem; color: var(--text-muted);">Room 402 • Post-Op Knee</p>
+                        <span class="status-badge" id="statusBadge">Admitted</span>
+                    </div>
+                </div>
+                <div style="text-align: right; font-size: 0.9rem; color: var(--text-muted);">
+                    Assigned: <strong>Dr. Sarah Smith</strong>
+                </div>
+            </div>
+
+            <!-- Action Center -->
+            <div class="action-area">
+                <div id="timerDisplay" style="margin-bottom: 1rem; font-weight: 600; color: var(--text-muted);">
+                    Protocol Inactive
+                </div>
+                <button id="triggerBtn" class="btn-primary" style="width: auto; padding: 1rem 3rem; margin:0;"
+                    onclick="window.workflowApp.startDischarge()">
+                    ⚡ Start Discharge Protocol
+                </button>
+            </div>
+
+            <!-- Tracks Grid -->
+            <div class="grid-2">
+
+                <!-- Clinical Track -->
+                <div>
+                    <div class="track-section">
+                        <h3 class="track-title">Clinical Workflow</h3>
+
+                        <!-- AI Item -->
+                        <div class="track-item">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div class="nav-icon" style="width: 32px; height: 32px; font-size: 0.8rem;">AI</div>
+                                <div>
+                                    <div class="track-label">
+                                        Summary Generation
+                                        <span id="timeAi"
+                                            style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted); margin-left: 0.5rem;">pending</span>
+                                    </div>
+                                    <div
+                                        style="height: 4px; background: #e2e8f0; border-radius: 2px; width: 100px; margin-top: 6px; overflow: hidden;">
+                                        <div id="barAi"
+                                            style="width: 0%; height: 100%; background: var(--primary); transition: width 0.3s;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="btnAi" class="btn-primary"
+                                style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem; margin:0;" disabled
+                                onclick="openDraftModal()">
+                                Review
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Ops Track -->
+                <div>
+                    <div class="track-section">
+                        <h3 class="track-title">Hospital Operations</h3>
+
+                        <!-- Billing -->
+                        <div class="track-item">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div class="dot" id="dotBill"></div>
+                                <span class="track-label">Billing Audit</span>
+                            </div>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);" id="timeBill">waiting</span>
+                        </div>
+
+                        <!-- Pharma -->
+                        <div class="track-item">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div class="dot" id="dotPharma"></div>
+                                <span class="track-label">Pharmacy Dispense</span>
+                            </div>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);" id="timePharma">waiting</span>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="track-item">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div class="dot" id="dotEdu"></div>
+                                <span class="track-label">Patient Education</span>
+                            </div>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);" id="timeEdu">waiting</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div> <!-- End Grid -->
+
+            <!-- Final Signoff -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-glass);">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="checkbox" id="checkAllReady" disabled
+                        style="width: 20px; height: 20px; accent-color: var(--primary);">
+                    <div>
+                        <strong style="display: block; color: var(--text-main);">Final Authorization</strong>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Confirm all protocols met</span>
+                    </div>
+                </div>
+                <button id="btnFinalSignoff" class="btn-primary" style="background: var(--text-main); margin: 0;"
+                    disabled onclick="window.workflowApp.finalSignoff()">
+                    Sign & Release Patient
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal for AI Review -->
+    <div id="draftModal" class="modal-overlay">
+        <div class="modal-card">
+            <div
+                style="padding: 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; font-size: 1.25rem;">Review AI Summary</h2>
+                <button onclick="closeDraftModal()"
+                    style="border: none; background: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+
+            <div style="padding: 1.5rem; background: #f8fafc;">
+                <!-- Warning -->
+                <div
+                    style="background: #fffbeb; border: 1px solid #fcd34d; padding: 1rem; border-radius: 12px; margin-bottom: 1rem; display: flex; gap: 1rem;">
+                    <span style="font-size: 1.5rem;">⚠️</span>
+                    <div>
+                        <strong style="color: #92400e;">AI Generated Content</strong>
+                        <p style="margin: 0; font-size: 0.85rem; color: #b45309;">Verify medication dosages against EMR.
+                        </p>
+                    </div>
+                </div>
+
+                <textarea id="aiDraftText"
+                    style="width: 100%; height: 400px; padding: 1rem; border-radius: 12px; border: 1px solid #cbd5e1; font-family: monospace; resize: none;"
+                    spellcheck="false">
+Date: 2026-01-03
+Patient: James Anderson (PT-8924)
+Admitting Diagnosis: Osteoarthritis, Left Knee
+Procedure: Total Knee Arthroplasty
+
+Hospital Course:
+Patient tolerated procedure well. Minimal blood loss. Hemodynamically stable. Physical therapy targets met on Day 3. Pain control achieved with oral analgesics.
+
+Discharge Instructions:
+1. Keep incision dry and covered. 
+2. Ice left knee 20 mins every 2 hours.
+3. Call office if fever > 101F.
+
+Medications:
+- Aspirin 81mg Daily
+- Oxycodone 5mg PRN Pain
+                </textarea>
+            </div>
+
+            <div style="padding: 1.5rem; border-top: 1px solid #e2e8f0; text-align: right;">
+                <button class="btn-primary" style="margin: 0; width: auto; padding: 1rem 2rem;"
+                    onclick="window.workflowApp.approveAiDraft()">
+                    Approve & Sign
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Logic Reuse -->
+    <div id="toastContainer"
+        style="position: fixed; bottom: 2rem; right: 2rem; display: flex; flex-direction: column; gap: 1rem; pointer-events: none; z-index: 200;">
+    </div>
+
+    <script src="js/workflow.js?v=5.0"></script>
+    <script>
+        // Modal Logic
+        function openDraftModal() {
+            const m = document.getElementById('draftModal');
+            const txt = document.getElementById('aiDraftText');
+
+            // Inject Scanned Data Logic
+            if (window.workflowApp && window.workflowApp.state.scannedRx) {
+                if (!txt.value.includes('SCANNED HANDWRITTEN NOTE')) {
+                    txt.value += `\n\n[SCANNED HANDWRITTEN NOTE - OCR EXTRACTED]\n- Amoxicillin 500mg (Added by Nurse Scan)\n- Patient requested vegetarian meal plan.`;
+                }
+            }
+
+            m.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDraftModal() {
+            const m = document.getElementById('draftModal');
+            m.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Close on backdrop click
+        document.getElementById('draftModal').addEventListener('click', (e) => {
+            if (e.target.id === 'draftModal') closeDraftModal();
+        });
+    </script>
+</body>
+
+</html>

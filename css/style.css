@@ -1,0 +1,716 @@
+/* Google Fonts - Premium Selection */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Premium Palette - Deep Teal & Cyan */
+    --primary: #0891b2;
+    /* Cyan 600 */
+    --primary-glow: #22d3ee;
+    /* Cyan 400 */
+    --primary-dark: #155e75;
+    /* Cyan 800 */
+
+    --surface: #ffffff;
+    --surface-glass: rgba(255, 255, 255, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.5);
+
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+
+    --radius-xl: 32px;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+}
+
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f9ff;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(34, 211, 238, 0.4) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.2) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(34, 211, 238, 0.3) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Main Container */
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    /* Constrained width for classic 'card' look */
+    margin: 2rem;
+    /* Side margins on mobile, gap from edges on desktop */
+    padding: 0;
+    z-index: 10;
+}
+
+/* Glass Card */
+.glass-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xl);
+    padding: 3rem 2.5rem;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Premium Header */
+.brand-header {
+    margin-bottom: 2.5rem;
+}
+
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(8, 145, 178, 0.4);
+    color: white;
+}
+
+.brand-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.5rem;
+    background: linear-gradient(to right, var(--text-main), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Segmented Control (Role Selector) */
+.role-selector {
+    background: rgba(241, 245, 249, 0.8);
+    padding: 6px;
+    border-radius: var(--radius-lg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.role-option {
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+.role-option:hover {
+    color: var(--primary-dark);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.role-option.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+    border-color: rgba(226, 232, 240, 0.8);
+    transform: scale(1.02);
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+    margin-left: 0.25rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    background: rgba(248, 250, 252, 0.8);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    color: var(--text-main);
+}
+
+.form-input:focus {
+    outline: none;
+    background: white;
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.15);
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: none;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 20px -5px rgba(8, 145, 178, 0.3);
+    margin-top: 1rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px rgba(8, 145, 178, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Links */
+.auth-links {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.link {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.link:hover {
+    color: var(--primary);
+}
+
+/* Helper Text */
+.helper-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2rem;
+    opacity: 0.8;
+}
+
+/* Animations */
+.animate-enter {
+    animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================= */
+/* DASHBOARD STYLES (New) */
+/* ========================================= */
+
+/* Navbar */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-main);
+}
+
+.nav-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 90px auto 4rem;
+    /* Top margin for fixed nav */
+    padding: 0 2rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-main);
+    font-family: var(--font-display);
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    margin: 0.5rem 0 0;
+}
+
+/* Glass Panels */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    transition: transform 0.2s;
+}
+
+.glass-panel:hover {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+/* Patient Card Specifics */
+.patient-info {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.patient-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: var(--primary-dark);
+    object-fit: cover;
+    box-shadow: 0 8px 16px -4px rgba(8, 145, 178, 0.2);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    background: #ecfdf5;
+    /* Emerald 50 */
+    color: #059669;
+    /* Emerald 600 */
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-badge.alert {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+/* Action Area */
+.action-area {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px dashed #cbd5e1;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+}
+
+/* Grid System */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* Tracking Lists */
+.track-section {
+    margin-bottom: 1rem;
+}
+
+.track-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.track-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 16px;
+    /* radius-md + */
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.dot.active {
+    background: #f59e0b;
+    box-shadow: 0 0 10px #f59e0b;
+}
+
+.dot.done {
+    background: #10b981;
+}
+
+.track-label {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Modal Styling Overrides */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    /* Darker backdrop */
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-card {
+    background: white;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.3s;
+}
+
+.modal-overlay.open .modal-card {
+    transform: scale(1);
+}
+
+/* ========================================= */
+/* NURSE STATION STYLES (New) */
+/* ========================================= */
+
+/* Layout with Sidebar */
+.nurse-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid var(--border-glass);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    /* Offset for sidebar */
+    padding: 3rem;
+    max-width: 1400px;
+    /* Widen for grid */
+}
+
+/* Sidebar Components */
+.sidebar-section {
+    margin-bottom: 2.5rem;
+}
+
+.sidebar-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 0.25rem;
+}
+
+.nav-item:hover {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    box-shadow: 0 8px 16px -4px rgba(8, 145, 178, 0.3);
+}
+
+/* Ward Selector Style */
+.ward-select {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+    background: white;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-main);
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    outline: none;
+}
+
+/* Patient Bed Grid */
+.bed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.bed-card {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.bed-card:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.bed-card.selected {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.bed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.bed-number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+/* Multi-step Status */
+.step-dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 1rem;
+}
+
+.step-dot {
+    height: 4px;
+    flex: 1;
+    background: #e2e8f0;
+    border-radius: 2px;
+}
+
+.step-dot.done {
+    background: #10b981;
+}
+
+/* Sticky Action Bar (Bottom) for selected patient */
+.action-bar {
+    position: fixed;
+    bottom: 2rem;
+    left: calc(280px + 2rem);
+    /* Sidebar + gap */
+    right: 2rem;
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transform: translateY(150%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 90;
+    border: 1px solid var(--border-glass);
+}
+
+.action-bar.visible {
+    transform: translateY(0);
+}
+
+/* Responsive Sidebar */
+@media (max-width: 1024px) {
+    .sidebar {
+        display: none;
+    }
+
+    /* Hide for now on small screens or create mobile menu */
+    .main-content {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    .action-bar {
+        left: 1.5rem;
+        right: 1.5rem;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .glass-nav {
+        padding: 0 1rem;
+    }
+
+    .nav-user span {
+        display: none;
+    }
+
+    .dashboard-container {
+        padding: 0 1rem;
+        margin-top: 80px;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .panel-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+}
